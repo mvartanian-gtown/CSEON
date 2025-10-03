@@ -12,3 +12,7 @@ You'll need the following dependencies
 ```
 $ make
 ```
+# Building static DNA dictionary index
+```
+$ cseon allhash2 mgd3
+```
