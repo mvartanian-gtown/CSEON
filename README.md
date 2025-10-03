@@ -1,5 +1,5 @@
 # CSEON
-Cheaply Searching and Storing Exabytes of Nucleotides
+Cheaply Storing Exabytes of Nucleotides
 
 # Compiling code
 You'll need the following dependencies
