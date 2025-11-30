@@ -2,16 +2,18 @@
 # Templated from https://github.com/fboulnois/modern-makefile/blob/master/Makefile
 
 # program name and source directories
-BIN_NAME := cseon
+BIN_NAME := cseon2
 SRC_DIRS :=
 
 
-#g++  --std=c++23 -I$HOME/xxHash -I$HOME -L$HOME -march=native -Wall -Wextra -Walloc-zero -Wcast-qual -Wdouble-promotion -Wduplicated-branches -Wduplicated-cond -Wfloat-equal -Wformat=2 -Wformat-signedness -Wlogical-op -Wshadow -Wswitch-enum -Wunused-macros -Wwrite-strings -Werror=format-security -D_GLIBCXX_ASSERTIONS -lm -lzstd -O3 -pthread -fmax-errors=9 -o cseon cseon.cpp
-
 # general program flags
-MY_CFLAGS =  -D_GLIBCXX_ASSERTIONS -O3 -pthread -fmax-errors=9 -IxxHash -I. -L. -maes -march=native
+#MY_CFLAGS =  -D_GLIBCXX_ASSERTIONS -O3 -pthread -fmax-errors=9 -IxxHash -I. -L. -maes -march=native
+MY_CFLAGS =   -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -D_GLIBCXX_ASSERTIONS -O3 -pthread -fmax-errors=9 -IxxHash -I. -L. -maes -march=skylake-avx512 -fstrict-flex-arrays=3 -fstack-clash-protection -fstack-protector-strong  -Wtrampolines -Wbidi-chars=any -fcf-protection=full -fno-delete-null-pointer-checks -fno-strict-overflow -fno-strict-aliasing -ftrivial-auto-var-init=zero  -fwrapv -fwrapv-pointer -ftrapv  -Wuninitialized -Wanalyzer-use-of-uninitialized-value -fhardened -Whardened -fexceptions 
+#MY_CFLAGS =  -D_GLIBCXX_ASSERTIONS -g -pthread -fmax-errors=9 -IxxHash -I. -L. -maes -march=skylake-avx512
 MY_LIBS   = -lm -lzstd
 WARNINGS  = -pedantic -Wall -Wextra -Walloc-zero -Wcast-qual -Wdouble-promotion -Wduplicated-branches -Wduplicated-cond -Wfloat-equal -Wformat=2 -Wformat-signedness -Wlogical-op -Wshadow -Wswitch-enum -Wunused-macros -Wwrite-strings -Werror=format-security
+LDFLAGS= -Wl,-O1 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,-z,pack-relative-relocs -Wl,-z,noexecstack
+
 
 # language specific options
 CFLAGS    = -std=c23
@@ -50,7 +52,7 @@ endif
 
 ## Find source files in specified directories and name objects and dependencies
 ##-----------------------------------------------------------------------------
-SRC_FILES := cseon.cpp
+SRC_FILES := cseon2.cpp
 #SRC_EXTS  := .c .C .cc .cp .cpp .CPP .cxx .c++
 #SRC_FILES := $(foreach dir,$(SRC_DIRS),$(wildcard $(addprefix $(dir)/*,$(SRC_EXTS))))
 SRC_CXX   := $(filter-out %.c,$(SRC_FILES))
